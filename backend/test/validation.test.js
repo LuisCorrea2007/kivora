@@ -125,3 +125,33 @@ test("seguimiento válido requiere número KIVORA y teléfono", () => {
 test("seguimiento no acepta número inventado ni teléfono corto", () => {
   assert.equal(trackingSchema.safeParse({ orderNumber: "OTRO-123", phone: "123" }).success, false);
 });
+
+
+const { storeSettingsSchema } = require("../src/validation");
+
+test("configuración comercial vacía es válida", () => {
+  assert.equal(storeSettingsSchema.safeParse({}).success, true);
+});
+
+test("configuración bancaria parcial se rechaza", () => {
+  assert.equal(storeSettingsSchema.safeParse({ bankName: "Banco de prueba", accountType: "savings" }).success, false);
+});
+
+test("configuración bancaria completa se valida", () => {
+  const parsed = storeSettingsSchema.safeParse({
+    legalName: "Empresa de prueba",
+    ruc: "0999999999001",
+    businessAddress: "Guayaquil, Ecuador",
+    supportEmail: "soporte@example.com",
+    bankName: "Banco de prueba",
+    accountType: "savings",
+    accountNumber: "1234567890",
+    accountHolder: "Empresa de prueba",
+    paymentNote: "Envía el comprobante con el número de pedido."
+  });
+  assert.equal(parsed.success, true);
+});
+
+test("RUC con formato incorrecto se rechaza", () => {
+  assert.equal(storeSettingsSchema.safeParse({ ruc: "1234" }).success, false);
+});

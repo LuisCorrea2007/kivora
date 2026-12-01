@@ -28,6 +28,7 @@
       <button data-tab="orders" class="active" type="button">Pedidos</button>
       <button data-tab="products" type="button">Productos</button>
       <button data-tab="suppliers" type="button">Proveedores</button>
+      <button data-tab="settings" type="button">Configuración</button>
     </nav>
     <section id="ordersTab" class="panel">
       <div class="heading"><div><h2>Pedidos y cotizaciones</h2><p>Primero confirma stock. Luego registra transportista, envío y plazo antes de pedir el pago.</p></div></div>
@@ -79,6 +80,28 @@
         <label>Acuerdos, costos y otras condiciones<textarea name="terms" maxlength="1000"></textarea></label>
         <p class="editor-note">No marques Verificado o Activo sin haber confirmado identidad, despacho, stock, precios, devoluciones y cobertura con el proveedor.</p>
         <div class="form-actions"><button type="submit">Guardar proveedor</button><button type="button" id="cancelSupplier" class="secondary">Cancelar</button></div>
+      </form>
+    </section>
+    <section id="settingsTab" class="panel" hidden>
+      <div class="heading"><div><h2>Datos comerciales y pagos</h2><p>Completa únicamente datos reales de la empresa y de la cuenta bancaria autorizada. Estos datos se usarán para preparar los mensajes de pago por WhatsApp.</p></div></div>
+      <form id="settingsForm" class="editor">
+        <h3>Identidad comercial</h3>
+        <div class="form-grid">
+          <label>Razón social / titular comercial<input name="legalName" maxlength="160"></label>
+          <label>RUC (13 dígitos)<input name="ruc" maxlength="13" inputmode="numeric" pattern="[0-9]{13}"></label>
+          <label>Dirección comercial<input name="businessAddress" maxlength="300"></label>
+          <label>Correo de atención<input name="supportEmail" type="email" maxlength="160"></label>
+        </div>
+        <h3>Cuenta para transferencias</h3>
+        <div class="form-grid">
+          <label>Banco<input name="bankName" maxlength="100" placeholder="Nombre del banco"></label>
+          <label>Tipo de cuenta<select name="accountType"><option value="">No configurada</option><option value="savings">Ahorros</option><option value="checking">Corriente</option><option value="other">Otra</option></select></label>
+          <label>Número de cuenta<input name="accountNumber" maxlength="64" autocomplete="off"></label>
+          <label>Titular de cuenta<input name="accountHolder" maxlength="160"></label>
+        </div>
+        <label>Instrucciones para el cliente<textarea name="paymentNote" maxlength="500" placeholder="Ej.: Escribe el número de pedido en el concepto y envía el comprobante por WhatsApp."></textarea></label>
+        <p id="paymentSetupStatus" class="editor-note">Los datos bancarios aún no están configurados. El panel no enviará instrucciones de transferencia hasta completar los cuatro campos bancarios.</p>
+        <div class="form-actions"><button type="submit">Guardar configuración</button></div>
       </form>
     </section>
     <p id="adminMsg" class="msg" role="status" aria-live="polite"></p>

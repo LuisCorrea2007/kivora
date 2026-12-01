@@ -108,3 +108,37 @@ const trackingSchema = z.object({
   phone: z.string().trim().min(7).max(30)
 });
 module.exports.trackingSchema = trackingSchema;
+
+
+const optionalEmail = z.string().trim().max(160).refine(
+  value => !value || z.string().email().safeParse(value).success,
+  "Ingresa un correo válido."
+);
+const storeSettingsSchema = z.object({
+  legalName: z.string().trim().max(160).optional().default(""),
+  ruc: z.string().trim().max(13).optional().default("").refine(
+    value => !value || /^\d{13}$/.test(value),
+    "El RUC debe contener 13 dígitos."
+  ),
+  businessAddress: z.string().trim().max(300).optional().default(""),
+  supportEmail: optionalEmail.optional().default(""),
+  bankName: z.string().trim().max(100).optional().default(""),
+  accountType: z.enum(["", "savings", "checking", "other"]).optional().default(""),
+  accountNumber: z.string().trim().max(64).optional().default(""),
+  accountHolder: z.string().trim().max(160).optional().default(""),
+  paymentNote: z.string().trim().max(500).optional().default("")
+}).superRefine((data, ctx) => {
+  const hasAnyPaymentField = Boolean(data.bankName || data.accountType || data.accountNumber || data.accountHolder);
+  if (hasAnyPaymentField) {
+    const required = [
+      ["bankName", data.bankName, "Selecciona el banco."],
+      ["accountType", data.accountType, "Selecciona el tipo de cuenta."],
+      ["accountNumber", data.accountNumber, "Ingresa el número de cuenta."],
+      ["accountHolder", data.accountHolder, "Ingresa el titular de la cuenta."]
+    ];
+    for (const [path, value, message] of required) {
+      if (!value) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [path], message });
+    }
+  }
+});
+module.exports.storeSettingsSchema = storeSettingsSchema;

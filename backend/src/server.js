@@ -8,7 +8,7 @@ const bcrypt = require("bcryptjs");
 const crypto = require("node:crypto");
 const { pool, query } = require("./db");
 const { sign, setCookie, clearCookie, requireAdmin } = require("./auth");
-const { orderSchema, productSchema, supplierSchema, quoteSchema, shippingSchema, trackingSchema } = require("./validation");
+const { orderSchema, productSchema, supplierSchema, quoteSchema, shippingSchema, trackingSchema, storeSettingsSchema } = require("./validation");
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
@@ -80,7 +80,9 @@ async function ensureOperationalSchema() {
     "CREATE TABLE IF NOT EXISTS order_events (id BIGSERIAL PRIMARY KEY, order_id BIGINT NOT NULL REFERENCES orders(id) ON DELETE CASCADE, actor_id BIGINT REFERENCES admin_users(id) ON DELETE SET NULL, event_type VARCHAR(40) NOT NULL, metadata JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT now())",
     "CREATE INDEX IF NOT EXISTS idx_products_supplier_status ON products(supplier_id, sourcing_status, active)",
     "CREATE INDEX IF NOT EXISTS idx_orders_reservation_expiry ON orders(reservation_expires_at) WHERE stock_reserved = TRUE",
-    "CREATE INDEX IF NOT EXISTS idx_order_events_order ON order_events(order_id, created_at DESC)"
+    "CREATE INDEX IF NOT EXISTS idx_order_events_order ON order_events(order_id, created_at DESC)",
+    "CREATE TABLE IF NOT EXISTS store_settings (id SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id=1), legal_name VARCHAR(160) NOT NULL DEFAULT '', ruc VARCHAR(13) NOT NULL DEFAULT '', business_address VARCHAR(300) NOT NULL DEFAULT '', support_email VARCHAR(160) NOT NULL DEFAULT '', bank_name VARCHAR(100) NOT NULL DEFAULT '', account_type VARCHAR(16) NOT NULL DEFAULT '', account_number VARCHAR(64) NOT NULL DEFAULT '', account_holder VARCHAR(160) NOT NULL DEFAULT '', payment_note VARCHAR(500) NOT NULL DEFAULT '', updated_at TIMESTAMPTZ NOT NULL DEFAULT now())",
+    "INSERT INTO store_settings(id) VALUES(1) ON CONFLICT(id) DO NOTHING"
   ];
   for (const statement of statements) await query(statement);
 }
@@ -269,6 +271,34 @@ app.post("/api/admin/login", asyncRoute(async (req, res) => {
 app.post("/api/admin/logout", (req, res) => { clearCookie(res); res.json({ ok: true }); });
 app.get("/api/admin/me", requireAdmin, (req, res) => res.json({ user: req.admin }));
 app.use("/api/admin", requireAdmin, verifyOrigin);
+
+app.get("/api/admin/settings", asyncRoute(async (req, res) => {
+  const result = await query(
+    'SELECT legal_name AS "legalName",ruc,business_address AS "businessAddress",support_email AS "supportEmail",' +
+    'bank_name AS "bankName",account_type AS "accountType",account_number AS "accountNumber",' +
+    'account_holder AS "accountHolder",payment_note AS "paymentNote" FROM store_settings WHERE id=1'
+  );
+  const settings = result.rows[0] || {};
+  const paymentReady = Boolean(settings.bankName && settings.accountType && settings.accountNumber && settings.accountHolder);
+  res.json({ settings, paymentReady });
+}));
+
+app.put("/api/admin/settings", asyncRoute(async (req, res) => {
+  const parsed = storeSettingsSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Configuración inválida", details: parsed.error.flatten() });
+  const d = parsed.data;
+  const result = await query(
+    'UPDATE store_settings SET legal_name=$1,ruc=$2,business_address=$3,support_email=$4,' +
+    'bank_name=$5,account_type=$6,account_number=$7,account_holder=$8,payment_note=$9,updated_at=now() ' +
+    'WHERE id=1 RETURNING legal_name AS "legalName",ruc,business_address AS "businessAddress",' +
+    'support_email AS "supportEmail",bank_name AS "bankName",account_type AS "accountType",' +
+    'account_number AS "accountNumber",account_holder AS "accountHolder",payment_note AS "paymentNote"',
+    [d.legalName,d.ruc,d.businessAddress,d.supportEmail,d.bankName,d.accountType,d.accountNumber,d.accountHolder,d.paymentNote]
+  );
+  const settings = result.rows[0];
+  const paymentReady = Boolean(settings.bankName && settings.accountType && settings.accountNumber && settings.accountHolder);
+  res.json({ settings, paymentReady });
+}));
 
 app.get("/api/admin/summary", asyncRoute(async (req, res) => {
   await releaseExpiredReservations();

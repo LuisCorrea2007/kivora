@@ -20,3 +20,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:850px){.stats,.readiness{grid-template-columns:repeat(2,1fr)}main{margin-top:20px}.panel{padding:16px}}
 @media(max-width:560px){.stats,.readiness,.form-grid{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}.tabs button{flex:1}.table-wrap{margin:0 -6px}td{min-width:130px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+#settingsForm h3{margin:14px 0 2px}
+#settingsForm label{min-width:0}
+#settingsForm .editor-note{margin:0}
+@media(max-width:560px){.tabs button{flex-basis:calc(50% - 8px)}}

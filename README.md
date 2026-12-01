@@ -31,7 +31,7 @@ Al arrancar, la API ejecuta migraciones aditivas e idempotentes para incorporar 
 - database/schema.sql
 - database/seed.sql
 
-El archivo seed.sql no inserta catálogos ni proveedores ficticios.
+El archivo seed.sql no inserta catálogos ni proveedores ficticios. La migración crea una configuración comercial vacía que se completa en Administración → Configuración.
 
 ## Variables de entorno de API
 
@@ -55,6 +55,7 @@ Nunca guardar credenciales bancarias, tokens de proveedores, certificados SRI o 
 - Panel con métricas, administración de proveedores y productos, cálculo visible de margen.
 - Cotización manual de envío y reserva de inventario con vencimiento.
 - Verificación manual del abono, descuento de inventario y transiciones permitidas.
+- Configuración administrativa de razón social, RUC, contacto y cuenta bancaria; los mensajes de cobro por WhatsApp se habilitan solo cuando banco, tipo de cuenta, número y titular están completos.
 - Registro de eventos del pedido e ingreso de guía.
 - SEO básico, sitemap.xml, robots.txt y mejoras responsive/accesibilidad.
 
