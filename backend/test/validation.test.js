@@ -115,3 +115,13 @@ test("guía de envío necesita transportista y número de seguimiento", () => {
   assert.equal(shippingSchema.safeParse({ carrier: "Courier", trackingNumber: "ABC12345" }).success, true);
   assert.equal(shippingSchema.safeParse({ carrier: "", trackingNumber: "x" }).success, false);
 });
+
+const { trackingSchema } = require("../src/validation");
+
+test("seguimiento válido requiere número KIVORA y teléfono", () => {
+  assert.equal(trackingSchema.safeParse({ orderNumber: "KIV-20261201-A1B2C3D4", phone: "0999999999" }).success, true);
+});
+
+test("seguimiento no acepta número inventado ni teléfono corto", () => {
+  assert.equal(trackingSchema.safeParse({ orderNumber: "OTRO-123", phone: "123" }).success, false);
+});

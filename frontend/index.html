@@ -31,7 +31,7 @@
 <div class="topline">KIVORA MARKET · COMPRA ONLINE EN ECUADOR · ATENCIÓN POR WHATSAPP</div>
 <header class="header">
   <a class="logo" href="#" aria-label="KIVORA Market, inicio">KI<span>V</span>ORA</a>
-  <nav aria-label="Navegación principal"><a href="#catalogo">Catálogo</a><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+  <nav aria-label="Navegación principal"><a href="#catalogo">Catálogo</a><a href="#como">Cómo comprar</a><a href="#seguimiento">Seguimiento</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
   <button id="cartOpen" class="btn dark" type="button">Carrito <b id="cartCount">0</b></button>
 </header>
 <main>
@@ -72,6 +72,17 @@
       <article><small>02</small><h3>Solicita confirmación</h3><p>Envías tus datos. KIVORA revisa stock, despacho y costo de envío con el proveedor.</p></article>
       <article><small>03</small><h3>Confirma el total</h3><p>Te compartimos el total y el método de pago autorizado. No transfieras antes de recibir esa confirmación.</p></article>
     </div>
+  </section>
+  <section id="seguimiento" class="section tracking">
+    <small>ESTADO DE TU COMPRA</small>
+    <h2>Consulta tu pedido</h2>
+    <p>Ingresa el número de pedido y el teléfono que registraste al comprar. No mostraremos direcciones ni datos de contacto sensibles.</p>
+    <form id="trackForm" class="tracking-form">
+      <label>Número de pedido<input name="orderNumber" required maxlength="24" placeholder="KIV-20261201-A1B2C3D4" autocomplete="off"></label>
+      <label>Teléfono registrado<input name="phone" required maxlength="30" placeholder="099..." autocomplete="tel"></label>
+      <button class="btn dark" type="submit">Consultar estado</button>
+    </form>
+    <div id="trackingResult" role="status" aria-live="polite"></div>
   </section>
   <section id="preguntas" class="section faq">
     <small>INFORMACIÓN IMPORTANTE</small><h2>Preguntas frecuentes</h2>

@@ -161,6 +161,56 @@
       renderProducts();
     }
   });
+
+  $("#trackForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    const result = $("#trackingResult");
+    const button = form.querySelector("button[type=submit]");
+    button.disabled = true;
+    button.textContent = "Consultando…";
+    result.textContent = "";
+    try {
+      if (!api) throw new Error("El servicio de seguimiento no está configurado.");
+      const response = await fetch(api + "/orders/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data),
+        cache: "no-store"
+      });
+      const order = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(order.error || "No pudimos consultar el pedido.");
+      const states = {
+        pending: "Pendiente de revisión",
+        stock_confirmed: "Disponibilidad confirmada",
+        awaiting_payment: "Esperando pago",
+        paid: "Pago recibido",
+        processing: "En preparación",
+        shipped: "En camino",
+        delivered: "Entregado",
+        cancelled: "Cancelado",
+        incident: "En revisión por incidencia"
+      };
+      const payment = order.paymentStatus === "verified" ? "Pago confirmado" : "Pago pendiente de confirmación";
+      const items = (order.items || []).map(item => "<li>" + esc(item.name) + " × " + Number(item.quantity) + "</li>").join("");
+      result.innerHTML = '<article class="tracking-card"><div><small>Pedido</small><b>' + esc(order.orderNumber) +
+        '</b></div><div><small>Estado</small><b>' + esc(states[order.status] || order.status) +
+        '</b></div><div><small>Pago</small><b>' + esc(payment) +
+        '</b></div><div><small>Total confirmado</small><b>' + (order.quoteConfirmed ? money(order.total) : "Pendiente de cotización") +
+        '</b></div><div><small>Envío</small><b>' + (order.quoteConfirmed ? money(order.shippingCost) : "Pendiente") +
+        '</b></div><div><small>Transportista</small><b>' + (order.shippingCarrier ? esc(order.shippingCarrier) : "Por confirmar") +
+        '</b></div>' + (order.shippingEstimateDays ? '<p>Entrega estimada: ' + Number(order.shippingEstimateDays) + ' días</p>' : "") +
+        (order.trackingNumber ? '<p>Número de guía: <b>' + esc(order.trackingNumber) + '</b></p>' : "") +
+        '<div class="tracking-items"><small>Artículos</small><ul>' + items + '</ul></div></article>';
+    } catch (error) {
+      result.textContent = error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = "Consultar estado";
+    }
+  });
+
   $("#search").addEventListener("input", renderProducts);
   $("#sort").addEventListener("change", renderProducts);
   $("#cartOpen").addEventListener("click", openCart);

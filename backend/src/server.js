@@ -8,7 +8,7 @@ const bcrypt = require("bcryptjs");
 const crypto = require("node:crypto");
 const { pool, query } = require("./db");
 const { sign, setCookie, clearCookie, requireAdmin } = require("./auth");
-const { orderSchema, productSchema, supplierSchema, quoteSchema, shippingSchema } = require("./validation");
+const { orderSchema, productSchema, supplierSchema, quoteSchema, shippingSchema, trackingSchema } = require("./validation");
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
@@ -36,6 +36,7 @@ app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());
 app.use("/api/admin/login", rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false }));
 app.use("/api/orders", rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false }));
+app.use("/api/orders/track", rateLimit({ windowMs: 15 * 60 * 1000, limit: 6, standardHeaders: true, legacyHeaders: false }));
 
 const asyncRoute = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const statusSet = ["pending", "stock_confirmed", "awaiting_payment", "paid", "processing", "shipped", "delivered", "cancelled", "incident"];
@@ -164,6 +165,38 @@ app.get("/api/products", asyncRoute(async (req, res) => {
   );
   res.set("Cache-Control", "no-store");
   res.json({ items: result.rows });
+}));
+
+app.post("/api/orders/track", asyncRoute(async (req, res) => {
+  const parsed = trackingSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Datos de seguimiento inválidos." });
+  await releaseExpiredReservations();
+  const result = await query(
+    "SELECT order_number,status,payment_status,quote_confirmed,total,shipping_cost,shipping_carrier," +
+    "shipping_estimate_days,tracking_number,items,created_at,updated_at " +
+    "FROM orders WHERE upper(order_number)=upper($1) " +
+    "AND regexp_replace(phone,'[^0-9]','','g')=regexp_replace($2,'[^0-9]','','g')",
+    [parsed.data.orderNumber, parsed.data.phone]
+  );
+  if (!result.rowCount) return res.status(404).json({ error: "No encontramos un pedido con esos datos. Revisa el número y el teléfono." });
+  const order = result.rows[0];
+  res.set("Cache-Control", "no-store");
+  res.json({
+    orderNumber: order.order_number,
+    status: order.status,
+    paymentStatus: order.payment_status,
+    quoteConfirmed: order.quote_confirmed,
+    total: Number(order.total),
+    shippingCost: Number(order.shipping_cost),
+    shippingCarrier: order.shipping_carrier || "",
+    shippingEstimateDays: order.shipping_estimate_days,
+    trackingNumber: order.tracking_number || "",
+    items: Array.isArray(order.items) ? order.items.map(item => ({
+      name: item.name, quantity: Number(item.quantity)
+    })) : [],
+    createdAt: order.created_at,
+    updatedAt: order.updated_at
+  });
 }));
 
 app.post("/api/orders", asyncRoute(async (req, res) => {

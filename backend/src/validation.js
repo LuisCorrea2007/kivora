@@ -102,3 +102,9 @@ const shippingSchema = z.object({
 });
 
 module.exports = { orderSchema, productSchema, supplierSchema, quoteSchema, shippingSchema };
+
+const trackingSchema = z.object({
+  orderNumber: z.string().trim().min(10).max(24).regex(/^KIV-\d{8}-[A-Z0-9]{6,8}$/i),
+  phone: z.string().trim().min(7).max(30)
+});
+module.exports.trackingSchema = trackingSchema;
