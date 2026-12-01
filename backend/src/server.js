@@ -19,10 +19,16 @@ app.disable("x-powered-by");
 app.set("trust proxy", 1); // Render terminates TLS and forwards one trusted proxy hop.
 app.use(helmet());
 const allowed = (process.env.FRONTEND_ORIGIN || "").split(",").map(value => value.trim()).filter(Boolean);
+app.use((req, res, next) => {
+  const origin = req.get("origin");
+  if (origin && !allowed.includes(origin)) {
+    return res.status(403).json({ error: "Origen no autorizado." });
+  }
+  next();
+});
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowed.includes(origin)) return callback(null, true);
-    return callback(new Error("Origen no permitido"));
+    return callback(null, !origin || allowed.includes(origin));
   },
   credentials: true
 }));
