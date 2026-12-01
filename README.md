@@ -48,6 +48,7 @@ Nunca guardar credenciales bancarias, tokens de proveedores, certificados SRI o 
 ## Funciones incorporadas
 
 - Catálogo público con estados vacíos y errores comprensibles.
+- Seguimiento privado de pedidos por número y teléfono, sin exponer dirección ni correo.
 - Búsqueda, categorías, orden por precio y persistencia local del carrito.
 - Consentimiento en el envío de solicitud y campo honeypot anti-spam.
 - Validación de servidor para disponibilidad, proveedores y productos publicables.
@@ -62,8 +63,9 @@ Nunca guardar credenciales bancarias, tokens de proveedores, certificados SRI o 
 El código está preparado para un proceso manual seguro, pero las siguientes integraciones necesitan acuerdos, credenciales o información del titular y no se deben simular:
 
 - Proveedores: contrato/aceptación de dropshipping, lista de precios, inventario y garantías.
-- Couriers: cuenta comercial, tarifas por zona, cobertura, recaudo si aplica y acceso API.
-- Pagos: afiliación y claves oficiales de una pasarela compatible con Ecuador.
+- Couriers: Sendifico publica API de cotización y gestión multi-transportadora; para habilitarla se requiere una API key creada desde la cuenta comercial, dirección remitente guardada, wallet con saldo y datos de paquete/destino confirmados. No se compra ni paga ninguna guía sin autorización explícita.
+- Dropshipping: Rocket dispone de alta de vendedores y flujo de integración oficial; requiere cuenta del negocio y consentimiento del titular. No automatizar el panel fuera de sus canales aprobados.
+- Pagos: afiliación y claves oficiales de una pasarela compatible con Ecuador. Payphone Business exige alta comercial/RUC y credenciales propias; la transferencia sigue siendo manual hasta entonces.
 - SRI: RUC, régimen tributario, firma electrónica y proveedor/implementación de facturación electrónica.
 - Privacidad y términos: identidad legal del responsable, domicilio, finalidades, conservación, encargados, garantías, devoluciones y procedimiento de reclamos.
 
