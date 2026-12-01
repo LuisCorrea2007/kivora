@@ -155,3 +155,22 @@ test("configuración bancaria completa se valida", () => {
 test("RUC con formato incorrecto se rechaza", () => {
   assert.equal(storeSettingsSchema.safeParse({ ruc: "1234" }).success, false);
 });
+
+
+const { sendificoQuoteSchema } = require("../src/validation");
+
+test("cotización logística requiere destino oficial y medidas completas", () => {
+  const parsed = sendificoQuoteSchema.safeParse({
+    destinationTerritoryId: "EC|:|GUAYAS|:|GUAYAQUIL|:|GUAYAQUIL",
+    weight: 1.5, length: 30, width: 20, height: 10
+  });
+  assert.equal(parsed.success, true);
+});
+
+test("cotización logística rechaza peso o dimensiones nulos", () => {
+  const parsed = sendificoQuoteSchema.safeParse({
+    destinationTerritoryId: "EC|:|GUAYAS|:|GUAYAQUIL|:|GUAYAQUIL",
+    weight: 0, length: 0, width: 20, height: 10
+  });
+  assert.equal(parsed.success, false);
+});

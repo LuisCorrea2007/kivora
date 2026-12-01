@@ -8,7 +8,7 @@ const bcrypt = require("bcryptjs");
 const crypto = require("node:crypto");
 const { pool, query } = require("./db");
 const { sign, setCookie, clearCookie, requireAdmin } = require("./auth");
-const { orderSchema, productSchema, supplierSchema, quoteSchema, shippingSchema, trackingSchema, storeSettingsSchema } = require("./validation");
+const { orderSchema, productSchema, supplierSchema, quoteSchema, shippingSchema, trackingSchema, storeSettingsSchema, sendificoQuoteSchema } = require("./validation");
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
@@ -40,6 +40,57 @@ app.use("/api/orders/track", rateLimit({ windowMs: 15 * 60 * 1000, limit: 6, sta
 
 const asyncRoute = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const statusSet = ["pending", "stock_confirmed", "awaiting_payment", "paid", "processing", "shipped", "delivered", "cancelled", "incident"];
+let sendificoTerritoriesCache = null;
+let sendificoTerritoriesCachedAt = 0;
+
+function sendificoConfig() {
+  const apiKey = process.env.SENDIFICO_API_KEY;
+  const senderTerritoryId = process.env.SENDIFICO_SENDER_TERRITORY_ID;
+  if (!apiKey || !senderTerritoryId) {
+    throw Object.assign(new Error("Sendifico no está configurado. Añade SENDIFICO_API_KEY y SENDIFICO_SENDER_TERRITORY_ID en las variables privadas de Render."), { status: 503 });
+  }
+  return {
+    apiKey,
+    senderTerritoryId,
+    version: process.env.SENDIFICO_API_VERSION || "2026-01-01",
+    country: process.env.SENDIFICO_COUNTRY || "EC"
+  };
+}
+
+async function sendificoFetch(path, body) {
+  const config = sendificoConfig();
+  const response = await fetch("https://api.sendifico.com/api/public" + path, {
+    method: body ? "POST" : "GET",
+    headers: {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "x-api-key": config.apiKey,
+      "x-sendifico-api-version": config.version,
+      "x-sendifico-country": config.country
+    },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+    signal: AbortSignal.timeout(12000)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    console.error("Sendifico API HTTP status:", response.status);
+    throw Object.assign(new Error("Sendifico no pudo completar la consulta. Verifica la cuenta, la API key y los parámetros del envío."), { status: response.status === 401 ? 502 : 502 });
+  }
+  return data;
+}
+
+async function getSendificoTerritories() {
+  if (sendificoTerritoriesCache && Date.now() - sendificoTerritoriesCachedAt < 60 * 60 * 1000) {
+    return sendificoTerritoriesCache;
+  }
+  const data = await sendificoFetch("/territory");
+  const rows = data && data.payload && Array.isArray(data.payload.data) ? data.payload.data : [];
+  if (!rows.length) throw Object.assign(new Error("Sendifico no devolvió territorios para el país configurado."), { status: 502 });
+  sendificoTerritoriesCache = rows;
+  sendificoTerritoriesCachedAt = Date.now();
+  return rows;
+}
+
 const transitions = {
   pending: ["stock_confirmed", "cancelled", "incident"],
   stock_confirmed: ["cancelled", "incident"],
@@ -298,6 +349,62 @@ app.put("/api/admin/settings", asyncRoute(async (req, res) => {
   const settings = result.rows[0];
   const paymentReady = Boolean(settings.bankName && settings.accountType && settings.accountNumber && settings.accountHolder);
   res.json({ settings, paymentReady });
+}));
+
+app.get("/api/admin/shipping/territories", asyncRoute(async (req, res) => {
+  const search = String(req.query.search || "").trim().toLocaleLowerCase("es");
+  if (search.length < 2) return res.status(400).json({ error: "Escribe al menos dos letras para buscar un territorio." });
+  const territories = await getSendificoTerritories();
+  const matches = territories
+    .filter(item => String(item.searchableText || "").toLocaleLowerCase("es").includes(search))
+    .slice(0, 20)
+    .map(item => ({
+      territoryBaseId: item.territoryBaseId,
+      label: item.searchableText
+    }));
+  res.set("Cache-Control", "no-store");
+  res.json({ items: matches });
+}));
+
+app.post("/api/admin/orders/:id/shipping/quotes", asyncRoute(async (req, res) => {
+  const parsed = sendificoQuoteSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Datos de paquete o destino inválidos.", details: parsed.error.flatten() });
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ error: "Pedido inválido." });
+  const orderResult = await query("SELECT id,status,quote_confirmed,subtotal FROM orders WHERE id=$1", [id]);
+  if (!orderResult.rowCount) return res.status(404).json({ error: "Pedido no encontrado." });
+  const order = orderResult.rows[0];
+  if (!["pending", "stock_confirmed"].includes(order.status) || order.quote_confirmed) {
+    return res.status(409).json({ error: "Este pedido ya no admite cotización logística." });
+  }
+  const config = sendificoConfig();
+  const data = parsed.data;
+  const result = await sendificoFetch("/quotation", {
+    senderAddress: { territoryBaseId: config.senderTerritoryId, country: config.country },
+    recipientAddress: { territoryBaseId: data.destinationTerritoryId, country: config.country },
+    parcel: { weight: data.weight, length: data.length, width: data.width, height: data.height },
+    goodsCurrency: "USD",
+    goodsCollection: 0,
+    goodsInsured: 0
+  });
+  const rates = result && result.payload && Array.isArray(result.payload.data) ? result.payload.data : [];
+  const available = rates.filter(rate => rate.available).map(rate => ({
+    rateId: rate.quotationId,
+    carrier: ({
+      ec_laar: "LAAR Courier",
+      ec_tramaco: "Tramaco",
+      servientrega: "Servientrega",
+      ec_delivereo: "Delivereo",
+      ec_yobel: "Yobel",
+      ec_urbano: "Urbano",
+      ec_gintracom: "Gintracom"
+    })[rate.carrierToken] || String(rate.carrierToken || "").replace(/^ec_/, "").replace(/_/g, " ").toUpperCase(),
+    shippingCost: Number(rate.priceTotal),
+    deliveryDays: Number(rate.estimateDays)
+  })).filter(rate => rate.carrier && Number.isFinite(rate.shippingCost) && rate.shippingCost >= 0 &&
+    Number.isInteger(rate.deliveryDays) && rate.deliveryDays > 0);
+  res.set("Cache-Control", "no-store");
+  res.json({ items: available, unavailable: rates.length - available.length });
 }));
 
 app.get("/api/admin/summary", asyncRoute(async (req, res) => {

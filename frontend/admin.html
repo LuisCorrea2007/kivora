@@ -23,6 +23,7 @@
   <section id="dashboard" hidden>
     <div class="heading"><div><small>OPERACIONES KIVORA</small><h1>Centro de control</h1><p class="subheading">Gestiona proveedores, disponibilidad, pedidos y despacho. No actives artículos sin confirmación comercial.</p></div><button id="refresh" type="button">Actualizar datos</button></div>
     <div class="readiness" id="readiness"></div>
+    <p class="editor-note shipping-setup-hint">Para habilitar Sendifico, crea una API key en <a href="https://app.sendifico.com/integrations" target="_blank" rel="noopener">Integraciones Sendifico</a>, consulta la <a href="https://developers.sendifico.com/es" target="_blank" rel="noopener">documentación oficial</a> y configura SENDIFICO_API_KEY y SENDIFICO_SENDER_TERRITORY_ID como variables privadas del servicio API en Render. La cotización no crea ni paga envíos.</p>
     <div class="stats" id="stats"></div>
     <nav class="tabs" aria-label="Secciones administrativas">
       <button data-tab="orders" class="active" type="button">Pedidos</button>

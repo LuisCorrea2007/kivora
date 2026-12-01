@@ -34,6 +34,9 @@ Al arrancar, la API ejecuta migraciones aditivas e idempotentes para incorporar 
 El archivo seed.sql no inserta catálogos ni proveedores ficticios. La migración crea una configuración comercial vacía que se completa en Administración → Configuración.
 
 ## Variables de entorno de API
+Para cotización logística Sendifico, crear una API key en https://app.sendifico.com/integrations y añadir `SENDIFICO_API_KEY` y `SENDIFICO_SENDER_TERRITORY_ID` como secretos/variables privadas en Render. El panel permite buscar territorios y consultar tarifas con medidas reales del paquete. La API de cotización no crea ni paga envíos; la creación de guías requiere dirección remitente guardada y saldo en la billetera Sendifico. No colocar la API key en el frontend ni en Git.
+
+## Variables de entorno de API
 
 - DATABASE_URL
 - JWT_SECRET (mínimo 32 caracteres)

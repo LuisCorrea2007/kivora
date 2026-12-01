@@ -142,3 +142,13 @@ const storeSettingsSchema = z.object({
   }
 });
 module.exports.storeSettingsSchema = storeSettingsSchema;
+
+
+const sendificoQuoteSchema = z.object({
+  destinationTerritoryId: z.string().trim().min(8).max(200),
+  weight: z.coerce.number().min(1).max(100),
+  length: z.coerce.number().min(1).max(300),
+  width: z.coerce.number().min(1).max(300),
+  height: z.coerce.number().min(1).max(300)
+});
+module.exports.sendificoQuoteSchema = sendificoQuoteSchema;
