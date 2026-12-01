@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#172d35">
+<title>KIVORA | Administración</title>
+<link rel="stylesheet" href="admin.css?v=20261201">
+</head>
+<body>
+<header><a href="index.html">KIVORA <span>ADMINISTRACIÓN</span></a><button id="logout" hidden type="button">Cerrar sesión</button></header>
+<main>
+  <section id="login" class="panel login">
+    <h1>Acceso administrativo</h1><p>Ingresa con las credenciales configuradas de forma segura en el servidor.</p>
+    <form id="loginForm">
+      <label>Correo<input name="email" type="email" required autocomplete="username"></label>
+      <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit">Ingresar</button>
+    </form>
+    <p id="loginMsg" class="msg" role="alert"></p>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="heading"><div><small>OPERACIONES KIVORA</small><h1>Centro de control</h1><p class="subheading">Gestiona proveedores, disponibilidad, pedidos y despacho. No actives artículos sin confirmación comercial.</p></div><button id="refresh" type="button">Actualizar datos</button></div>
+    <div class="readiness" id="readiness"></div>
+    <div class="stats" id="stats"></div>
+    <nav class="tabs" aria-label="Secciones administrativas">
+      <button data-tab="orders" class="active" type="button">Pedidos</button>
+      <button data-tab="products" type="button">Productos</button>
+      <button data-tab="suppliers" type="button">Proveedores</button>
+    </nav>
+    <section id="ordersTab" class="panel">
+      <div class="heading"><div><h2>Pedidos y cotizaciones</h2><p>Primero confirma stock. Luego registra transportista, envío y plazo antes de pedir el pago.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Pedido / fecha</th><th>Cliente</th><th>Artículos</th><th>Total / envío</th><th>Estado</th><th>Operación</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+    </section>
+    <section id="productsTab" class="panel" hidden>
+      <div class="heading"><div><h2>Catálogo</h2><p>Los artículos nuevos se guardan como borrador. La activación exige datos reales y recientes.</p></div><button id="newProduct" type="button">Nuevo producto</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Proveedor</th><th>Precio</th><th>Costo</th><th>Stock / reserva</th><th>Estado</th><th></th></tr></thead><tbody id="productsBody"></tbody></table></div>
+      <form id="productForm" hidden class="editor">
+        <h3>Datos del producto</h3><input type="hidden" name="id">
+        <div class="form-grid">
+          <label>Nombre comercial<input name="name" required maxlength="160"></label>
+          <label>Categoría<input name="category" required maxlength="80" placeholder="Hogar, Tecnología…"></label>
+          <label>Precio de venta (USD)<input name="price" type="number" min="0.01" step="0.01" required></label>
+          <label>Costo real del proveedor (USD)<input name="costPrice" type="number" min="0.01" step="0.01" required></label>
+          <label>Stock disponible confirmado<input name="stock" type="number" min="0" step="1" value="0" required></label>
+          <label>Proveedor<select name="supplierId" required><option value="">Seleccionar proveedor</option></select></label>
+          <label>SKU del proveedor<input name="supplierSku" maxlength="120"></label>
+          <label>Días estimados de despacho<input name="shippingDays" type="number" min="0" max="90" value="0" required></label>
+          <label>URL de imagen real<input name="imageUrl" type="url" maxlength="1000" placeholder="https://…" required></label>
+          <label>URL de fuente / ficha del producto<input name="sourceUrl" type="url" maxlength="1000" placeholder="https://…" required></label>
+          <label>Emoji alternativo<input name="emoji" maxlength="8" value="✦"></label>
+        </div>
+        <label>Descripción<textarea name="description" maxlength="1000"></textarea></label>
+        <label class="check-label"><input name="stockConfirmed" type="checkbox"> Confirmé directamente con el proveedor el stock y el costo registrados hoy.</label>
+        <label class="check-label"><input name="featured" type="checkbox"> Destacar en el catálogo</label>
+        <label class="check-label"><input name="active" type="checkbox"> Publicar producto (solo si todos los datos están verificados)</label>
+        <p class="editor-note">El servidor bloqueará la publicación si el proveedor no está activo, no admite dropshipping o faltan datos de stock, costo, imagen y despacho. La confirmación de stock vence a las 24 horas.</p>
+        <div class="form-actions"><button type="submit">Guardar producto</button><button type="button" id="cancelProduct" class="secondary">Cancelar</button></div>
+      </form>
+    </section>
+    <section id="suppliersTab" class="panel" hidden>
+      <div class="heading"><div><h2>Proveedores</h2><p>Un proveedor solo puede abastecer el catálogo público si confirma por escrito el despacho directo y las condiciones comerciales.</p></div><button id="newSupplier" type="button">Registrar proveedor</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Proveedor</th><th>Tipo / modelo</th><th>Dropshipping</th><th>Despacho y devolución</th><th>Estado</th><th></th></tr></thead><tbody id="suppliersBody"></tbody></table></div>
+      <form id="supplierForm" hidden class="editor">
+        <h3>Ficha del proveedor</h3><input type="hidden" name="id">
+        <div class="form-grid">
+          <label>Nombre / razón comercial<input name="name" required maxlength="160"></label>
+          <label>Contacto responsable<input name="contact" maxlength="160"></label>
+          <label>Teléfono / correo<input name="phone" maxlength="120"></label>
+          <label>Sitio oficial<input name="website" type="url" maxlength="1000" placeholder="https://…"></label>
+          <label>Tipo<select name="providerType"><option value="local">Proveedor en Ecuador</option><option value="marketplace">Marketplace</option><option value="international">Internacional</option><option value="other">Otro</option></select></label>
+          <label>Modelo operativo<select name="fulfillmentMode"><option value="manual">Gestión manual</option><option value="jetby">Jetby (tras acuerdo)</option><option value="rocket">Rocket (tras acuerdo)</option><option value="cjdropshipping">CJdropshipping</option><option value="aliexpress">AliExpress</option><option value="other">Otro</option></select></label>
+          <label>Estado<select name="status"><option value="prospect">Prospecto</option><option value="verified">Verificado documentalmente</option><option value="active">Activo para abastecer</option><option value="inactive">Inactivo</option></select></label>
+        </div>
+        <label class="check-label"><input name="dropshipSupported" type="checkbox"> El proveedor confirmó expresamente que acepta dropshipping y despacho directo al cliente final.</label>
+        <label>Condiciones de despacho<textarea name="shippingPolicy" maxlength="1000" placeholder="Cobertura, tiempos, costo, frecuencia de actualización de stock, quién crea la guía…"></textarea></label>
+        <label>Garantías, cambios y devoluciones<textarea name="returnsPolicy" maxlength="1000" placeholder="Plazos, dirección de retorno, responsable de costos, productos defectuosos…"></textarea></label>
+        <label>Acuerdos, costos y otras condiciones<textarea name="terms" maxlength="1000"></textarea></label>
+        <p class="editor-note">No marques Verificado o Activo sin haber confirmado identidad, despacho, stock, precios, devoluciones y cobertura con el proveedor.</p>
+        <div class="form-actions"><button type="submit">Guardar proveedor</button><button type="button" id="cancelSupplier" class="secondary">Cancelar</button></div>
+      </form>
+    </section>
+    <p id="adminMsg" class="msg" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script src="config.js?v=20261201-kivora-dropship"></script>
+<script src="admin.js?v=20261201"></script>
+</body>
+</html>

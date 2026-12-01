@@ -1,0 +1,4 @@
+-- KIVORA no publica productos ficticios ni precios de ejemplo.
+-- Registra proveedores, confirma por escrito el dropshipping, consulta stock y costos,
+-- y crea productos reales desde el panel administrativo.
+-- Este archivo se mantiene intencionalmente sin INSERT de productos o proveedores.
