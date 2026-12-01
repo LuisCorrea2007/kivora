@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172d35"><title>KIVORA Market | Ecuador</title>
+<meta name="description" content="KIVORA: productos para hogar, tecnología, mascotas y vida diaria en Ecuador.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topline">KIVORA MARKET · COMPRAS EN ECUADOR · ATENCIÓN PERSONALIZADA</div>
+<header class="header"><a class="logo" href="#">KI<span>V</span>ORA</a><nav><a href="#catalogo">Catálogo</a><a href="#como">Cómo comprar</a><a href="#contacto">Contacto</a></nav><button id="cartOpen" class="btn dark">Carrito <b id="cartCount">0</b></button></header>
+<main>
+<section class="hero"><div class="hero-copy"><small>DESCUBRE · ELIGE · DISFRUTA</small><h1>Todo lo que buscas.<br><em>En un solo lugar.</em></h1><p>Productos útiles para tu hogar, tecnología y día a día. Explora KIVORA y realiza tu pedido desde cualquier ciudad del Ecuador.</p><a class="btn dark" href="#catalogo">Explorar catálogo</a></div><div class="hero-art"><div class="orbit">✦</div><strong>KIVORA</strong><small>MARKETPLACE</small></div></section>
+<section class="benefits"><div><b>Catálogo seleccionado</b><span>Productos de distintas categorías</span></div><div><b>Pedido confirmado</b><span>Verificamos stock antes del pago</span></div><div><b>Envíos nacionales</b><span>Según cobertura y transportista</span></div></section>
+<section id="catalogo" class="section"><div class="section-title"><div><small>SELECCIÓN KIVORA</small><h2>Encuentra algo útil</h2><p>Explora el catálogo y agrega tus productos al carrito.</p></div><span class="tag">Catálogo sujeto a disponibilidad</span></div>
+<div class="filters"><input id="search" type="search" placeholder="Buscar productos..."><div id="categories"></div></div><div id="products" class="products"><p>Cargando catálogo...</p></div></section>
+<section id="como" class="section how"><small>PROCESO DE COMPRA</small><h2>Comprar es sencillo</h2><div class="steps"><article><small>01</small><h3>Elige productos</h3><p>Agrega los artículos al carrito y revisa tu pedido.</p></article><article><small>02</small><h3>Confirma tus datos</h3><p>Indica dirección, ciudad y teléfono. Confirmaremos stock y envío.</p></article><article><small>03</small><h3>Transfiere con seguridad</h3><p>Recibirás el total y los datos oficiales de pago después de confirmar el pedido.</p></article></div></section>
+</main>
+<footer id="contacto"><div><a class="logo light" href="#">KIVORA</a><p>Todo lo que buscas, en un solo lugar.</p></div><div><b>Atención</b><p>Consulta disponibilidad, cobertura, garantías y tiempos antes de pagar.</p><a id="waLink" href="#" rel="noopener">WhatsApp comercial (configurar)</a></div><div><b>Información</b><a href="privacy.html">Privacidad</a><a href="terms.html">Términos y devoluciones</a></div><small>© <span id="year"></span> KIVORA Market. Precios y disponibilidad sujetos a confirmación.</small></footer>
+<div id="cartModal" class="modal-wrap" aria-hidden="true"><section class="modal"><div class="modal-head"><h2>Tu pedido</h2><button id="cartClose" class="x">×</button></div><div id="cartLines"></div><div id="checkout" hidden><div class="total">Subtotal de productos: <b id="subtotal">$0.00</b></div><p class="hint">El costo de envío se confirma según ciudad, proveedor y transportista. No transfieras antes de recibir confirmación del total.</p><form id="orderForm"><label>Nombre completo<input name="name" required maxlength="120" autocomplete="name"></label><label>Correo electrónico<input name="email" type="email" required maxlength="160" autocomplete="email"></label><label>Teléfono / WhatsApp<input name="phone" required maxlength="30" autocomplete="tel"></label><label>Ciudad y provincia<input name="city" required maxlength="100" placeholder="Guayaquil, Guayas"></label><label>Dirección y referencia<textarea name="address" required maxlength="500"></textarea></label><button class="btn dark full" type="submit">Enviar solicitud de pedido</button></form></div><p id="cartEmpty" class="hint">Tu carrito está vacío.</p><div id="orderResult" role="status"></div></section></div>
+<script src="config.js"></script><script src="store.js"></script>
+</body></html>
