@@ -25,9 +25,3 @@ services:
         value: "true"
       - key: DATABASE_SSL
         value: "true"
-  - type: web
-    name: kivora-market
-    runtime: static
-    rootDir: frontend
-    buildCommand: echo "KIVORA static storefront"
-    staticPublishPath: .
