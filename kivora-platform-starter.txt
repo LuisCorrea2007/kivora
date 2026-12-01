@@ -1,0 +1,3 @@
+KIVORA Market — Starter de tienda y panel administrativo.
+Stack: HTML/CSS/JS, Node.js/Express, PostgreSQL.
+Ver README en la rama feature/kivora-platform para instrucciones y límites.
