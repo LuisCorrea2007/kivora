@@ -28,7 +28,6 @@ services:
   - type: web
     name: kivora-market
     runtime: static
-    plan: free
     rootDir: frontend
     buildCommand: echo "KIVORA static storefront"
     staticPublishPath: .
