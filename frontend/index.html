@@ -1,22 +1,115 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#172d35"><title>KIVORA Market | Ecuador</title>
-<meta name="description" content="KIVORA: productos para hogar, tecnología, mascotas y vida diaria en Ecuador.">
-<link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172d35">
+<title>KIVORA Market | Compras online en Ecuador</title>
+<meta name="description" content="Descubre productos seleccionados para tu hogar, tecnología y vida diaria. Compra con información clara, atención directa y confirmación de disponibilidad en Ecuador.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://kivora-market-mnwc.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KIVORA Market | Compras online en Ecuador">
+<meta property="og:description" content="Productos seleccionados, atención directa y confirmación de stock y envío antes de pagar.">
+<meta property="og:url" content="https://kivora-market-mnwc.onrender.com/">
+<meta property="og:site_name" content="KIVORA Market">
+<link rel="stylesheet" href="styles.css?v=20261201">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "KIVORA Market",
+  "url": "https://kivora-market-mnwc.onrender.com/",
+  "description": "Tienda online con atención comercial en Ecuador.",
+  "currenciesAccepted": "USD",
+  "areaServed": { "@type": "Country", "name": "Ecuador" },
+  "telephone": "+593994327349"
+}
+</script>
 </head>
 <body>
-<div class="topline">KIVORA MARKET · COMPRAS EN ECUADOR · ATENCIÓN PERSONALIZADA</div>
-<header class="header"><a class="logo" href="#">KI<span>V</span>ORA</a><nav><a href="#catalogo">Catálogo</a><a href="#como">Cómo comprar</a><a href="#contacto">Contacto</a></nav><button id="cartOpen" class="btn dark">Carrito <b id="cartCount">0</b></button></header>
+<div class="topline">KIVORA MARKET · COMPRA ONLINE EN ECUADOR · ATENCIÓN POR WHATSAPP</div>
+<header class="header">
+  <a class="logo" href="#" aria-label="KIVORA Market, inicio">KI<span>V</span>ORA</a>
+  <nav aria-label="Navegación principal"><a href="#catalogo">Catálogo</a><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+  <button id="cartOpen" class="btn dark" type="button">Carrito <b id="cartCount">0</b></button>
+</header>
 <main>
-<section class="hero"><div class="hero-copy"><small>DESCUBRE · ELIGE · DISFRUTA</small><h1>Todo lo que buscas.<br><em>En un solo lugar.</em></h1><p>Productos útiles para tu hogar, tecnología y día a día. Explora KIVORA y realiza tu pedido desde cualquier ciudad del Ecuador.</p><a class="btn dark" href="#catalogo">Explorar catálogo</a></div><div class="hero-art"><div class="orbit">✦</div><strong>KIVORA</strong><small>MARKETPLACE</small></div></section>
-<section class="benefits"><div><b>Catálogo seleccionado</b><span>Productos de distintas categorías</span></div><div><b>Pedido confirmado</b><span>Verificamos stock antes del pago</span></div><div><b>Envíos nacionales</b><span>Según cobertura y transportista</span></div></section>
-<section id="catalogo" class="section"><div class="section-title"><div><small>SELECCIÓN KIVORA</small><h2>Encuentra algo útil</h2><p>Explora el catálogo y agrega tus productos al carrito.</p></div><span class="tag">Catálogo sujeto a disponibilidad</span></div>
-<div class="filters"><input id="search" type="search" placeholder="Buscar productos..."><div id="categories"></div></div><div id="products" class="products"><p>Cargando catálogo...</p></div></section>
-<section id="como" class="section how"><small>PROCESO DE COMPRA</small><h2>Comprar es sencillo</h2><div class="steps"><article><small>01</small><h3>Elige productos</h3><p>Agrega los artículos al carrito y revisa tu pedido.</p></article><article><small>02</small><h3>Confirma tus datos</h3><p>Indica dirección, ciudad y teléfono. Confirmaremos stock y envío.</p></article><article><small>03</small><h3>Transfiere con seguridad</h3><p>Recibirás el total y los datos oficiales de pago después de confirmar el pedido.</p></article></div></section>
+  <section class="hero">
+    <div class="hero-copy">
+      <small>DESCUBRE · ELIGE · CONFIRMA</small>
+      <h1>Compras claras.<br><em>Decisiones simples.</em></h1>
+      <p>Encuentra artículos seleccionados para tu hogar, tecnología y vida diaria. Antes de pagar, confirmamos disponibilidad, costo de envío y plazo de entrega de tu pedido.</p>
+      <a class="btn dark" href="#catalogo">Explorar catálogo</a>
+      <p class="hero-note">Atención directa desde Ecuador · Precios expresados en USD</p>
+    </div>
+    <div class="hero-art" aria-label="Identidad visual KIVORA Market">
+      <div class="orbit">✦</div><strong>KIVORA</strong><small>MARKET · ECUADOR</small>
+    </div>
+  </section>
+  <section class="benefits" aria-label="Ventajas de compra">
+    <div><b>Disponibilidad confirmada</b><span>Revisamos stock con el proveedor antes de cobrar.</span></div>
+    <div><b>Envío cotizado</b><span>El costo final se confirma según destino y transportista.</span></div>
+    <div><b>Atención directa</b><span>Resolvemos dudas y compartimos el estado del pedido.</span></div>
+  </section>
+  <section id="catalogo" class="section">
+    <div class="section-title">
+      <div><small>SELECCIÓN KIVORA</small><h2>Explora el catálogo</h2><p>Los artículos publicados cuentan con información comercial y disponibilidad reciente confirmada.</p></div>
+      <span class="tag">Ecuador · USD</span>
+    </div>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Buscar por nombre o categoría..." aria-label="Buscar productos">
+      <select id="sort" aria-label="Ordenar productos"><option value="featured">Destacados</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option><option value="name">Nombre A–Z</option></select>
+      <div id="categories" aria-label="Filtrar por categoría"></div>
+    </div>
+    <div id="catalogStatus" class="catalog-status" role="status" aria-live="polite">Conectando con el catálogo…</div>
+    <div id="products" class="products" aria-live="polite"></div>
+  </section>
+  <section id="como" class="section how">
+    <small>PROCESO DE COMPRA</small><h2>Así funciona tu pedido</h2>
+    <div class="steps">
+      <article><small>01</small><h3>Elige tus artículos</h3><p>Agrega al carrito los productos que aparecen disponibles en el catálogo.</p></article>
+      <article><small>02</small><h3>Solicita confirmación</h3><p>Envías tus datos. KIVORA revisa stock, despacho y costo de envío con el proveedor.</p></article>
+      <article><small>03</small><h3>Confirma el total</h3><p>Te compartimos el total y el método de pago autorizado. No transfieras antes de recibir esa confirmación.</p></article>
+    </div>
+  </section>
+  <section id="preguntas" class="section faq">
+    <small>INFORMACIÓN IMPORTANTE</small><h2>Preguntas frecuentes</h2>
+    <details><summary>¿El precio incluye el envío?</summary><p>No necesariamente. El costo de envío se cotiza de acuerdo con tu ciudad, el producto y la cobertura del transportista. Recibirás el total antes de pagar.</p></details>
+    <details><summary>¿Debo pagar al enviar la solicitud?</summary><p>No. Enviar una solicitud no genera un cobro. Primero confirmamos disponibilidad y condiciones de despacho; después te indicamos el total y los datos de pago autorizados.</p></details>
+    <details><summary>¿Cuándo se publica un producto?</summary><p>Solo cuando KIVORA registra proveedor habilitado, costo, stock reciente, información del artículo y plazo estimado de despacho.</p></details>
+    <details><summary>¿Cómo consulto el estado?</summary><p>Escríbenos por WhatsApp e indica el número de tu pedido. Te orientaremos sobre la confirmación y el despacho.</p></details>
+  </section>
 </main>
-<footer id="contacto"><div><a class="logo light" href="#">KIVORA</a><p>Todo lo que buscas, en un solo lugar.</p></div><div><b>Atención</b><p>Consulta disponibilidad, cobertura, garantías y tiempos antes de pagar.</p><a id="waLink" href="#" rel="noopener">WhatsApp comercial (configurar)</a></div><div><b>Información</b><a href="privacy.html">Privacidad</a><a href="terms.html">Términos y devoluciones</a></div><small>© <span id="year"></span> KIVORA Market. Precios y disponibilidad sujetos a confirmación.</small></footer>
-<div id="cartModal" class="modal-wrap" aria-hidden="true"><section class="modal"><div class="modal-head"><h2>Tu pedido</h2><button id="cartClose" class="x">×</button></div><div id="cartLines"></div><div id="checkout" hidden><div class="total">Subtotal de productos: <b id="subtotal">$0.00</b></div><p class="hint">El costo de envío se confirma según ciudad, proveedor y transportista. No transfieras antes de recibir confirmación del total.</p><form id="orderForm"><label>Nombre completo<input name="name" required maxlength="120" autocomplete="name"></label><label>Correo electrónico<input name="email" type="email" required maxlength="160" autocomplete="email"></label><label>Teléfono / WhatsApp<input name="phone" required maxlength="30" autocomplete="tel"></label><label>Ciudad y provincia<input name="city" required maxlength="100" placeholder="Guayaquil, Guayas"></label><label>Dirección y referencia<textarea name="address" required maxlength="500"></textarea></label><button class="btn dark full" type="submit">Enviar solicitud de pedido</button></form></div><p id="cartEmpty" class="hint">Tu carrito está vacío.</p><div id="orderResult" role="status"></div></section></div>
-<script src="config.js?v=584f732"></script><script src="store.js"></script>
-</body></html>
+<footer id="contacto">
+  <div><a class="logo light" href="#">KIVORA</a><p>Compras claras, atención directa.</p></div>
+  <div><b>Atención comercial</b><p>Consulta disponibilidad, cobertura, garantías y estado de tu pedido.</p><a id="waLink" href="https://wa.me/593994327349" target="_blank" rel="noopener noreferrer">WhatsApp +593 994 327 349</a></div>
+  <div><b>Información</b><a href="privacy.html">Privacidad</a><a href="terms.html">Términos y devoluciones</a></div>
+  <small>© <span id="year"></span> KIVORA Market. Precios, stock y transporte sujetos a confirmación expresa.</small>
+</footer>
+<div id="cartModal" class="modal-wrap" aria-hidden="true">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-head"><h2 id="cartTitle">Tu pedido</h2><button id="cartClose" class="x" type="button" aria-label="Cerrar carrito">×</button></div>
+    <div id="cartLines"></div>
+    <div id="checkout" hidden>
+      <div class="total">Subtotal de productos: <b id="subtotal">$0.00</b></div>
+      <p class="hint">El envío todavía no está incluido. Esta solicitud no solicita ni procesa pagos. KIVORA confirmará stock, transporte y total final antes de cobrar.</p>
+      <form id="orderForm">
+        <label>Nombre completo<input name="name" required maxlength="120" autocomplete="name"></label>
+        <label>Correo electrónico<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+        <label>Teléfono / WhatsApp<input name="phone" required maxlength="30" autocomplete="tel"></label>
+        <label>Ciudad y provincia<input name="city" required maxlength="100" placeholder="Guayaquil, Guayas" autocomplete="address-level2"></label>
+        <label>Dirección y referencia<textarea name="address" required maxlength="500" autocomplete="street-address"></textarea></label>
+        <label class="privacy-check"><input name="privacyAccepted" type="checkbox" required value="true"> He leído la <a href="privacy.html" target="_blank" rel="noopener">información de privacidad</a> y autorizo el uso de mis datos para gestionar esta solicitud.</label>
+        <div class="trap" aria-hidden="true"><label>No completar<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn dark full" type="submit">Enviar solicitud de pedido</button>
+      </form>
+    </div>
+    <p id="cartEmpty" class="hint">Tu carrito está vacío.</p>
+    <div id="orderResult" role="status" aria-live="polite"></div>
+  </section>
+</div>
+<script src="config.js?v=20261201-kivora-dropship"></script>
+<script src="store.js?v=20261201"></script>
+</body>
+</html>
